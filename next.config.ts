@@ -6,7 +6,10 @@ const VARUH_REPORTS_URL =
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   async rewrites() {
-    return [{ source: "/lancom", destination: "/lancom/index.html" }];
+    return [
+      { source: "/lancom", destination: "/lancom/index.html" },
+      { source: "/MilkyWayFarm", destination: "/MilkyWayFarm/index.html" },
+    ];
   },
   async redirects() {
     return [
