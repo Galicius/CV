@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/lancom", destination: "/lancom/index.html" },
       { source: "/MilkyWayFarm", destination: "/MilkyWayFarm/index.html" },
+      // Celeia (Celje digital twin) is a static Vite build in public/celeia.
+      { source: "/celeia", destination: "/celeia/index.html" },
     ];
   },
   async redirects() {
