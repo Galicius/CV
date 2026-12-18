@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Celeia (Celje digital twin) is a static Vite build in public/celeia.
+  async rewrites() {
+    return [{ source: "/celeia", destination: "/celeia/index.html" }];
+  },
 };
 
 export default nextConfig;

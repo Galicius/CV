@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071b26" />
+    <meta name="description" content="Celeia · raziskovalni digitalni dvojček Celja" />
+    <link rel="preload" href="/celeia/build/web/manifest.json" as="fetch" crossorigin />
+    <link rel="icon" href="/celeia/icon.svg" />
+    <title>Celeia · digitalni dvojček Celja</title>
+    <script type="module" crossorigin src="/celeia/assets/index-DquRYXym.js"></script>
+    <link rel="stylesheet" crossorigin href="/celeia/assets/index-Bf6x--jD.css">
+  </head>
+  <body>
+    <div id="app" class="shell">
+      <a class="skip" href="#scene" data-en="Skip to map">Na zemljevid</a>
+      <a class="skip" href="#date-input" data-en="Skip to time controls">Na časovne nastavitve</a>
+      <header class="topbar">
+        <div class="brand">
+          <img width="38" height="38" src="/celeia/icon.svg" alt="" />
+          <div>
+            <strong>CELEIA</strong>
+            <div class="brand-sub" data-en="Digital twin of Celje">Digitalni dvojček Celja</div>
+          </div>
+        </div>
+        <form class="search" role="search">
+          <label class="sr-only" for="search" data-en="Search">Išči</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input
+            id="search"
+            type="search"
+            autocomplete="off"
+            enterkeyhint="search"
+            aria-keyshortcuts="Control+k Meta+k"
+            aria-describedby="search-status"
+            placeholder="Išči ulico, naslov ali postajo…"
+            data-placeholder="Search a street, address or stop…"
+          />
+          <kbd aria-hidden="true">⌘ K</kbd>
+          <span id="search-announcement" class="sr-only" aria-live="polite"></span>
+        </form>
+        <div class="top-actions">
+          <button
+            id="language"
+            aria-label="Preklopi na angleščino"
+            data-aria="Switch to Slovenian"
+            data-en="SL"
+          >
+            EN
+          </button>
+          <button id="share" aria-label="Deli pogled" data-aria="Share view">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12v8h14v-8" /></svg>
+          </button>
+        </div>
+      </header>
+      <div class="viewport">
+        <canvas
+          id="scene"
+          tabindex="0"
+          aria-label="3D pogled Celja"
+          data-aria="3D map of Celje"
+          aria-describedby="map-help"
+        ></canvas>
+        <span
+          class="sr-only"
+          id="map-help"
+          data-en="Arrow keys pan, plus and minus zoom. Shift and the arrows rotate and tilt. Home resets the view."
+          >Puščice premikajo pogled, plus in minus ga približata ali oddaljita. Shift in puščice vrtijo in
+          nagibajo pogled. Home povrne začetni pogled.</span
+        >
+        <div class="atmo"></div>
+      </div>
+      <div class="hero" id="hero">
+        <div class="status-chip">
+          <span class="pulse"></span><span id="snapshot" data-en="Data snapshot">Posnetek podatkov</span> ·
+          <time id="snapshot-date">17. 12. 2026</time>
+        </div>
+        <h1 data-en="Celje through time">Celje, v plasteh časa.</h1>
+        <p data-en="Explore the city between the Savinja, the castle and everyday routes.">
+          Razišči mesto med Savinjo, gradom in vsakdanjimi potmi.
+        </p>
+      </div>
+      <div class="map-status">
+        <div id="search-status" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div id="loading" role="status" data-en="Loading terrain…">Nalaganje reliefa…</div>
+        <div id="no-data" role="status" hidden></div>
+        <div id="notice" role="status" hidden></div>
+      </div>
+      <aside class="panel left-panel" id="layer-panel" aria-labelledby="layers-title">
+        <div class="panel-section panel-head">
+          <div class="panel-title">
+            <h2 id="layers-title" data-en="Layers">Plasti</h2>
+            <span id="layer-count" class="eyebrow"></span>
+            <button class="dismiss" data-close aria-label="Zapri plasti" data-aria="Close layers">×</button>
+          </div>
+          <div class="quality-row">
+            <label for="quality" data-en="Quality">Kakovost</label>
+            <select id="quality">
+              <option value="low-memory" data-en="Low memory">Varčno</option>
+              <option value="balanced" data-en="Balanced">Uravnoteženo</option>
+              <option value="realism" data-en="Realism">Realizem</option>
+            </select>
+          </div>
+          <details id="settings">
+            <summary data-en="Realism & orthophoto comparison">Realizem in primerjava ortofota</summary>
+            <div id="quality-note" class="attribution"></div>
+            <button id="show-block" data-en="Go to block 520_120">Pokaži območje 520_120</button>
+            <label class="comparison-row"
+              ><input id="compare-toggle" type="checkbox" /><span data-en="Compare 2022 and 2025"
+                >Primerjaj 2022 in 2025</span
+              ></label
+            >
+            <label class="compare-control"
+              ><span>2022</span
+              ><input
+                id="comparison"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Meja primerjave"
+                data-aria="Comparison split"
+              /><span>2025</span></label
+            >
+          </details>
+          <input
+            id="layer-filter"
+            type="search"
+            placeholder="Filtriraj plasti…"
+            data-placeholder="Filter layers…"
+            aria-label="Filtriraj plasti"
+            data-aria="Filter layers"
+          />
+        </div>
+        <div id="layers"></div>
+        <section class="panel-section legend-section">
+          <h2 data-en="Legend">Legenda</h2>
+          <div
+            id="legend"
+            class="legend-list"
+            tabindex="0"
+            role="region"
+            aria-label="Legenda"
+            data-aria="Legend"
+          ></div>
+        </section>
+      </aside>
+      <aside class="panel right-panel" id="detail-panel" aria-labelledby="info-title">
+        <div class="panel-title panel-section">
+          <h2 id="info-title" data-en="Now in Celje">Zdaj v Celju</h2>
+          <span id="info-badge" class="badge" hidden></span>
+          <button id="clear-selection" aria-label="Počisti izbiro" data-aria="Clear selection" hidden>
+            ×
+          </button>
+          <button class="dismiss" data-close aria-label="Zapri podrobnosti" data-aria="Close details">
+            ×
+          </button>
+        </div>
+        <div id="info" class="panel-section" tabindex="0" aria-live="polite" aria-atomic="true"></div>
+        <div id="attribution" class="panel-section attribution" tabindex="0" hidden></div>
+        <button id="sources" aria-controls="attribution" aria-expanded="false" data-en="Sources & licences">
+          Viri in licence
+        </button>
+      </aside>
+      <div class="mobile-toolbar">
+        <button
+          class="mobile-panel-toggle"
+          id="mobile-panel"
+          aria-controls="layer-panel"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5" />
+          </svg>
+          <span data-en="Layers">Plasti</span>
+        </button>
+        <button id="mobile-info" aria-controls="detail-panel" aria-expanded="false" data-en="Now in Celje">
+          Zdaj v Celju
+        </button>
+      </div>
+      <div class="bottom-bar">
+        <div class="clock">
+          <div class="clock-main">
+            <button id="play" aria-label="Predvajaj" data-aria="Play">▶</button>
+            <label class="clock-date" for="date-input">
+              <span data-en="View time · Ljubljana">Čas pogleda · Ljubljana</span>
+              <strong id="date"></strong>
+            </label>
+            <input
+              id="date-input"
+              type="datetime-local"
+              aria-label="Izberi datum in čas v Ljubljani"
+              data-aria="Choose date and time in Ljubljana"
+            />
+            <button id="now" data-en="Now">Zdaj</button>
+            <select id="speed" aria-label="Hitrost predvajanja" data-aria="Playback speed">
+              <option value="1">×1</option>
+              <option value="10">×10</option>
+              <option value="60">×60</option>
+              <option value="3600">×3600</option>
+            </select>
+          </div>
+          <input
+            id="scrub"
+            class="scrub"
+            type="range"
+            min="0"
+            max="100"
+            step="any"
+            value="0"
+            aria-label="Časovni drsnik"
+            data-aria="Time scrubber"
+          />
+        </div>
+        <div class="hud" id="hud" hidden>
+          <span><strong id="fps">–</strong> <span id="fps-unit">FPS</span></span>
+          <span><strong id="calls">–</strong> <span data-en="draw calls">izrisov</span></span>
+          <span><strong id="tiles">–</strong> <span data-en="tiles">ploščic</span></span>
+        </div>
+        <button id="hud-toggle" aria-label="Zmogljivost" data-aria="Performance HUD" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5" /></svg>
+        </button>
+      </div>
+      <dialog id="share-dialog" aria-labelledby="share-label">
+        <form method="dialog">
+          <label for="share-url" id="share-label" data-en="Copy the link to this view"
+            >Kopiraj povezavo do pogleda</label
+          >
+          <input id="share-url" type="url" readonly />
+          <button data-en="Close">Zapri</button>
+        </form>
+      </dialog>
+    </div>
+  </body>
+</html>
