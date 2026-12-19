@@ -8,7 +8,7 @@
     <link rel="preload" href="/celeia/build/web/manifest.json" as="fetch" crossorigin />
     <link rel="icon" href="/celeia/icon.svg" />
     <title>Celeia · digitalni dvojček Celja</title>
-    <script type="module" crossorigin src="/celeia/assets/index-DquRYXym.js"></script>
+    <script type="module" crossorigin src="/celeia/assets/index-CzYgk9t6.js"></script>
     <link rel="stylesheet" crossorigin href="/celeia/assets/index-Bf6x--jD.css">
   </head>
   <body>
@@ -103,6 +103,17 @@
               <option value="balanced" data-en="Balanced">Uravnoteženo</option>
               <option value="realism" data-en="Realism">Realizem</option>
             </select>
+          </div>
+          <div class="quality-row">
+            <label class="comparison-row"><input type="checkbox" id="photos" />
+              <span data-en="Photo splats">Foto modeli</span></label>
+            <select id="photo-address" aria-label="Stavba" data-aria="Building">
+              <option value="" data-en="Visit a building…">Obišči stavbo…</option>
+            </select>
+          </div>
+          <div class="attribution">
+            <span data-en="Nearest of 12 reconstructions at close range.">Od blizu se prikaže najbližja od 12 rekonstrukcij.</span>
+            <a id="photo-credits" target="_blank" rel="noopener" data-en="Credits">Viri</a>
           </div>
           <details id="settings">
             <summary data-en="Realism & orthophoto comparison">Realizem in primerjava ortofota</summary>

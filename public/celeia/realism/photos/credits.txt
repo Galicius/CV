@@ -1,0 +1,289 @@
+Celje · Photographic LiDAR studies · Quantized and subsampled for the viewer.
+
+
+glavni-trg-1
+Photos by Krzysztof Golik, Wikimedia Commons. Rectified and projected onto estimated walls.
+Photos and derivatives licensed CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Glavni trg 1   https://commons.wikimedia.org/wiki/File:Glavni_trg_1_in_Celje_(2).jpg
+Glavni trg 2   https://commons.wikimedia.org/wiki/File:Glavni_trg_2_in_Celje_(1).jpg
+Glavni trg 2   https://commons.wikimedia.org/wiki/File:Glavni_trg_2_in_Celje_(2).jpg
+Glavni trg 9   https://commons.wikimedia.org/wiki/File:Glavni_trg_9_in_Celje.jpg
+Glavni trg 9   https://commons.wikimedia.org/wiki/File:Glavni_trg_in_Celje_(2).jpg
+Glavni trg 18   https://commons.wikimedia.org/wiki/File:Glavni_trg_18_in_Celje.jpg
+Glavni trg 1   https://commons.wikimedia.org/wiki/File:Glavni_trg_1_in_Celje_(1).jpg
+LiDAR and geometry source: Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121.
+Adaptations include cropping, texture repair, reprojection and reconstructed Gaussian geometry. CC BY-SA 4.0.
+
+
+glavni-trg-2
+Photos by Krzysztof Golik, Wikimedia Commons. Rectified and projected onto estimated walls.
+Photos and derivatives licensed CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Glavni trg 1   https://commons.wikimedia.org/wiki/File:Glavni_trg_1_in_Celje_(2).jpg
+Glavni trg 2   https://commons.wikimedia.org/wiki/File:Glavni_trg_2_in_Celje_(1).jpg
+Glavni trg 2   https://commons.wikimedia.org/wiki/File:Glavni_trg_2_in_Celje_(2).jpg
+Glavni trg 9   https://commons.wikimedia.org/wiki/File:Glavni_trg_9_in_Celje.jpg
+Glavni trg 9   https://commons.wikimedia.org/wiki/File:Glavni_trg_in_Celje_(2).jpg
+Glavni trg 18   https://commons.wikimedia.org/wiki/File:Glavni_trg_18_in_Celje.jpg
+LiDAR and geometry source: Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121.
+Adaptations include cropping, texture repair, reprojection and reconstructed Gaussian geometry. CC BY-SA 4.0.
+
+
+glavni-trg-9
+Photos by Krzysztof Golik, Wikimedia Commons. Rectified and projected onto estimated walls.
+Photos and derivatives licensed CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Glavni trg 1   https://commons.wikimedia.org/wiki/File:Glavni_trg_1_in_Celje_(2).jpg
+Glavni trg 2   https://commons.wikimedia.org/wiki/File:Glavni_trg_2_in_Celje_(1).jpg
+Glavni trg 2   https://commons.wikimedia.org/wiki/File:Glavni_trg_2_in_Celje_(2).jpg
+Glavni trg 9   https://commons.wikimedia.org/wiki/File:Glavni_trg_9_in_Celje.jpg
+Glavni trg 9   https://commons.wikimedia.org/wiki/File:Glavni_trg_in_Celje_(2).jpg
+Glavni trg 18   https://commons.wikimedia.org/wiki/File:Glavni_trg_18_in_Celje.jpg
+LiDAR and geometry source: Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121.
+Adaptations include cropping, texture repair, reprojection and reconstructed Gaussian geometry. CC BY-SA 4.0.
+
+
+glavni-trg-12
+Glavni trg 12, Celje | EID 100200000253201863
+2022 photo by Yerpo https://commons.wikimedia.org/wiki/File:12_Glavni_trg,_Celje.jpg
+2023 photo by Szilas https://commons.wikimedia.org/wiki/File:2023-05-24_Celje_detail_21.jpg
+Photos, adapted splats and renders licensed under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Cropped and rectified details projected onto estimated walls and roof. The composite uses both years.
+Roof resampled along ridge, snow rail and eave from the 2023 Szilas photograph.
+
+LiDAR geometry adapted from Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121.
+Photographic textures resampled on reconstructed surfaces. Model and renders CC BY-SA 4.0.
+
+
+glavni-trg-17
+Glavni trg 17, Celje | EID 100200000253201707
+Hohenwarter house in Celje (1) and (2) by Krzysztof Golik.
+Photos and adapted splats and renders licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes include cropping, rectification and projection onto estimated walls.
+https://commons.wikimedia.org/wiki/File:Hohenwarter_house_in_Celje_%281%29.jpg
+https://commons.wikimedia.org/wiki/File:Hohenwarter_house_in_Celje_%282%29.jpg
+Further changes include estimated bay return, tighter crops, cloned and interpolated wall, window and doorway areas, and Gaussian comparison renders. These repairs are conjectural. Stereo column uses the supplied stereo-guided cornice adjustment.
+Additional geometry derived from Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121, and the supplied GURS footprint. Adaptation includes LiDAR roof plane fitting, facade remapping, procedural materials, inferred wall returns and new renders. CC BY-SA 4.0.
+
+
+glavni-trg-18
+Photos by Krzysztof Golik, Wikimedia Commons. Rectified and projected onto estimated walls.
+Photos and derivatives licensed CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Glavni trg 18   https://commons.wikimedia.org/wiki/File:Glavni_trg_18_in_Celje.jpg
+LiDAR geometry adapted from Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121.
+Photographic textures resampled on reconstructed surfaces. Model and renders CC BY-SA 4.0.
+
+
+krekov-trg-1
+Celje railway station, Krekov trg 1. EID 100200000253234898.
+Adapted splats and renders CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Cropped, rectified, brightened, mirrored and repeated photo details on estimated surfaces.
+Photos 0 and 1 supply colour. Photos 11 and 19 are references only. Survey thumbnails retain original licenses.
+0
+File:Celcje in April 2017 (01).jpg
+NearEMPTiness
+2017-04-23 09:39:36
+https://commons.wikimedia.org/wiki/File:Celcje_in_April_2017_(01).jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+15c7a033aaf2aaa3dec04851f3109e0db4c959fa4201acb2ccd519a0e4fd0d56
+1
+File:Celcje in April 2017 (02).jpg
+NearEMPTiness
+2017-04-23 09:40:38
+https://commons.wikimedia.org/wiki/File:Celcje_in_April_2017_(02).jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+157dba7b0f6caf6aca1d59e4f461cb891dda6e1e47391f34aed63e472b8effd5
+11
+File:2023-05-23 Celje detail 08.jpg
+Szilas
+2023-05-23 14:33:34
+https://commons.wikimedia.org/wiki/File:2023-05-23_Celje_detail_08.jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+c9e7fa708c7bca8831f7cd10dca40362d5898a3b1fb6fb51c8adfb169f0ccf0e
+19
+File:CELJE (KREKOV TRG) - panoramio.jpg
+Bostjan Vodopivc
+Taken on 3 July 2014
+https://commons.wikimedia.org/wiki/File:CELJE_(KREKOV_TRG)_-_panoramio.jpg
+CC BY 3.0
+https://creativecommons.org/licenses/by/3.0
+274d16c5b363e868fb1732a0daa6b5b17c15eddb3ffc992e8f897208d5727bda
+Derived geometry from Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121.
+
+
+krekov-trg-3
+Celjski dom, Krekov trg 3, Celje. EID 100200000253203570.
+Adapted splats and renders licensed under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes include cropping, colour adjustments, rectification, patch repetition, projection onto estimated geometry, LiDAR-fitted roofs and rendering. Airborne points from GURS CLSS, GKOT 520_120 and 520_121.
+Original photographs on Wikimedia Commons
+
+2023-05-24 Celje detail 01.jpg
+Szilas
+2023-05-24 09:50:05
+https://commons.wikimedia.org/wiki/File:2023-05-24_Celje_detail_01.jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+SHA256 c45f3b3c423978304059b500e82501ab980d77b46cddd5c09961f3ed505e3f2f
+
+2023-05-24 Celje detail 30.jpg
+Szilas
+2023-05-24 17:53:02
+https://commons.wikimedia.org/wiki/File:2023-05-24_Celje_detail_30.jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+SHA256 954abddc48f41275b0d26e58a2060df4d162313794de8dcc7418dc48c19e6352
+
+2023-05-24 Celje detail 32.jpg
+Szilas
+2023-05-24 09:50:26
+https://commons.wikimedia.org/wiki/File:2023-05-24_Celje_detail_32.jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+SHA256 968d5e40b310d40b6082a2b61af56adb1e0d9bbb53729018d43674af16252913
+
+Celjski dom ii. - panoramio.jpg
+Bostjan Vodopivc
+Taken on 3 July 2014
+https://commons.wikimedia.org/wiki/File:Celjski_dom_ii._-_panoramio.jpg
+CC BY 3.0
+https://creativecommons.org/licenses/by/3.0
+SHA256 2d5b923050a5188fd0cbf83a2f17c73e95af839ca02d3cd175c5e1e38440bee0
+
+Celjski dom in Celje.jpg
+Reisevogel
+2020-09-16
+https://commons.wikimedia.org/wiki/File:Celjski_dom_in_Celje.jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+SHA256 dba92646232508754a70a728176b57f98852b9e094cd1384327fa96bf8e7cef1
+
+
+krekov-trg-6
+Mestna hranilnica, Celje. Krekov trg 6-8, LON entrance at 7. GURS EID 100200000253200808.
+Adapted PLY and renders licensed under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes include perspective correction, masking, patching, mirroring and projection onto estimated geometry.
+Source photographs on Wikimedia Commons
+
+File:Celje-Slovenija prosinca 2021.jpg
+August Dominus
+2021-12-28 08:42:44
+https://commons.wikimedia.org/wiki/File:Celje-Slovenija_prosinca_2021.jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+1d618f1cebf249e522742caa49d128a7f19523901cdc5a6b233e43f0696dc7de
+
+File:Celje-Slovenija u prosincu.jpg
+August Dominus
+2021-12-28 08:43:11
+https://commons.wikimedia.org/wiki/File:Celje-Slovenija_u_prosincu.jpg
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+ae99d1745f6e48c4ca58b3193455596180311dc344e1fc12ed7663586d839354
+
+File:Slovenia IMG 7565 (19449157049).jpg
+Guy Fawkes
+2015-07-12 19:15
+https://commons.wikimedia.org/wiki/File:Slovenia_IMG_7565_(19449157049).jpg
+CC BY-SA 2.0
+https://creativecommons.org/licenses/by-sa/2.0
+418c47f3fca804b9b5495e34c6294480da2d62f93291d32dc7c0e4617d53d568
+
+Remake with fitted roofs, chimneys, full wings and inferred courtyard surfaces.
+LiDAR source: Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121.
+Building outline and identification: Geodetska uprava Republike Slovenije.
+
+
+krekov-trg-9
+Pošta Celje, Krekov trg 9, EID 100200000253201061.
+Adapted splats and renderings CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Changes include cropping, rectification, colour adjustment, mirroring, repetition, occlusion repair, projection onto approximate geometry and procedural roofs. Original photographs retain their licenses.
+Building footprint and height from GURS KN / RN via Celeia pilot.json. Generator and renderer adapted from Celeia celjski-dom-v2.
+
+4.jpg texture
+File:Celje Post Office.jpg
+Annebethmi Original uploader was Annebethmi at en.wikipedia
+9 February 2008 (original upload date)
+https://commons.wikimedia.org/wiki/File:Celje_Post_Office.jpg
+CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0
+1cd0d4cc18b589484546871b85f98d30aa7537f762142b931c3f0df63a587884
+
+9.jpg texture
+File:Slovenia IMG 7590 (19609559536).jpg
+Guy Fawkes
+2015-07-12 19:16
+https://commons.wikimedia.org/wiki/File:Slovenia_IMG_7590_(19609559536).jpg
+CC BY-SA 2.0
+https://creativecommons.org/licenses/by-sa/2.0
+f9ca57f2620e3988bf114db5abb5e3c48c02c5dd1b231409ffd932d77fc99514
+
+2.jpg reference only
+File:Celje (8627364530).jpg
+Daniel Thornton
+2012-11-11 13:45
+https://commons.wikimedia.org/wiki/File:Celje_(8627364530).jpg
+CC BY 2.0
+https://creativecommons.org/licenses/by/2.0
+bb470ce56cc4da4d205bfe31b70ce79ca09aef2d88637bef7165c4dfb6341016
+
+3.jpg reference only
+File:Celje (8627365586).jpg
+Daniel Thornton
+2012-11-11 13:45
+https://commons.wikimedia.org/wiki/File:Celje_(8627365586).jpg
+CC BY 2.0
+https://creativecommons.org/licenses/by/2.0
+7e3ce048e2aa445e96bdf2b4c55b15cecd67347198c2bc3c9b3059241de6549c
+
+LiDAR reconstruction. Source: Geodetska uprava Republike Slovenije (GURS),
+CLSS GKOT 520_120 and 520_121. Class 6 roof returns and nearby class 2 ground.
+Changes include fitted roof planes, filtered vault, rear and dormer geometry,
+ridge stacks, reprojected facade photographs and new Gaussian sampling.
+
+
+stanetova-ulica-1
+Stanetova ulica 1, Celje • EID 100200000253201376
+Adapted imagery, splat model and rendered views released under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Source photographs from Wikimedia Commons, as recorded in build/facade-sources/commons-meta.json
+“Brick building in Celje.jpg” by NearEMPTiness, 23 April 2017, CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Brick_building_in_Celje.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+“Slovenia IMG 7685 (19013130644).jpg” by Guy Fawkes, 12 July 2015, CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Slovenia_IMG_7685_(19013130644).jpg
+https://www.flickr.com/photos/101164947@N02/19013130644/
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Changes include perspective correction, cropping, masking, retouching, mirroring,
+compositing two dates, estimated architectural relief, Gaussian sampling and rendering.
+
+Roof and wall reconstruction from Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121, class 6 building points and nearby class 2 ground. Adapted study and renders CC BY-SA 4.0.
+
+
+stanetova-ulica-6
+Stanetova ulica 6, Celje | EID 100200000253201467
+Crops, perspective correction, doorway composite, relief splats and renders.
+
+https://commons.wikimedia.org/wiki/File:SLO-Celje09.JPG
+Szeder László | 2007-07-07
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0
+833c05ccef9dc67c6a789250b5b3a9f8b26fd871eb109da05d4cab58af86c074
+
+https://commons.wikimedia.org/wiki/File:Slovenia_IMG_7684_(19447727160).jpg
+Guy Fawkes | 2015-07-12 19:18
+CC BY-SA 2.0
+https://creativecommons.org/licenses/by-sa/2.0
+0b303cec9ce889f6b628791076b4db3f9fae5c31b4ebc966c52d246f4beb0053
+
+Adaptation licensed CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Footprint reference: Celeia build/splats/pilot.json, EPSG:3794.
+
+Roof and wall reconstruction from Geodetska uprava Republike Slovenije, CLSS GKOT 520_120 and 520_121, class 6 building points and nearby class 2 ground. Adapted study and renders CC BY-SA 4.0.
