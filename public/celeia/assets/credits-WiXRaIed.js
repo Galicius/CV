@@ -1,9 +1,0 @@
-import{l as g,e as t,h as b,i as d,j as n,v as c,k as f}from"./index-gypbVRi0.js";let v;async function $(){const e=await fetch("/vector/licences.json");if(!e.ok)throw Error(String(e.status));return(await e.json()).sources}function j(e){if(d==="en")return e;switch(e){case"Public access. Verify reuse rights before redistribution.":return"Javni dostop. Pred objavo preverite pravice ponovne uporabe.";case"See respective provider terms":return"Veljajo pogoji posameznega ponudnika.";case"No reuse":return"Ponovna uporaba ni dovoljena.";default:return e}}function m(e,o){const a=e.source.replace("north edge",t("severni rob","north edge")).replace("local inventory",t("lokalni popis","local inventory")),r=Object.entries(e.layerDates).map(([l,s])=>{const i=o.layers.find(p=>p.id===l),u=(i==null?void 0:i.title[d])??t("Zgodovina prometa","Traffic history");return`<li>${n(u)} · ${n((i==null?void 0:i.retrieved)??s.retrieved)} · ${n(c((i==null?void 0:i.vintage)??s.vintage))}</li>`});return`<div class="credit">
-    <strong>${f(e.url,a)}</strong>
-    ${e.used?"":`· ${t("samo za referenco","reference only")}`}
-    <div>${t("Pridobljeno","Retrieved")} <time>${n(e.retrieved)}</time></div>
-    <div>${t("Stanje vira","Vintage")} · ${n(c(e.vintage))}</div>
-    <div>${n(j(e.license))}</div>
-    ${e.redistributionUnverified?`<span class="credit-warning">${t("Pravice ponovne objave niso preverjene","Redistribution unverified")}</span>`:""}
-    ${r.length?`<details><summary>${t("Datumi po plasteh","Dates by layer")}</summary><ul>${r.join("")}</ul></details>`:""}
-  </div>`}async function y(e,o){e.textContent=g();try{const a=await(v??(v=$()));e.innerHTML=`<p class="attribution-note">${t("Javni dostop ne določa pravic ponovne objave.","Public access does not establish redistribution rights.")}</p>`+a.map(r=>m(r,o)).join("")}catch{v=void 0,e.textContent=b()}}export{y as renderCredits};
