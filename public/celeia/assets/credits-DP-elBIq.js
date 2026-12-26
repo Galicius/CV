@@ -1,9 +1,0 @@
-import{e as g,h as i,i as j,j as l,k as n,v as c,m as f}from"./index-BnmdTx_r.js";let d;async function b(){const e=await fetch("/vector/licences.json");if(!e.ok)throw Error(String(e.status));return(await e.json()).sources}function m(e){if(l==="en")return e;switch(e){case"Public access. Verify reuse rights before redistribution.":return"Javno dostopno. Pred ponovno objavo preveri pravice uporabe.";case"See respective provider terms":return"Veljajo pogoji posameznega vira.";case"No reuse":return"Ponovna uporaba ni dovoljena.";default:return e}}function $(e,a){const o=e.source.replace("north edge",i("severni rob","north edge")).replace("local inventory",i("lokalni popis","local inventory")).replaceAll(" · ",", "),r=Object.entries(e.layerDates).map(([v,s])=>{const t=a.layers.find(u=>u.id===v),p=(t==null?void 0:t.title[l])??i("Zgodovina prometa","Traffic history");return`<li>${n(p)}, ${n((t==null?void 0:t.retrieved)??s.retrieved)} (${n(c((t==null?void 0:t.vintage)??s.vintage))})</li>`});return`<div class="credit">
-    <strong>${f(e.url,o)}</strong>
-    ${e.used?"":` (${i("samo za referenco","reference only")})`}
-    <div>${i("Pridobljeno","Retrieved")} <time>${n(e.retrieved)}</time></div>
-    <div>${i("Stanje podatkov:","Data date:")} ${n(c(e.vintage))}</div>
-    <div>${n(m(e.license))}</div>
-    ${e.redistributionUnverified?`<span class="credit-warning">${i("Pravice ponovne objave niso preverjene","Reuse rights not verified")}</span>`:""}
-    ${r.length?`<details><summary>${i("Datumi po plasteh","Dates by layer")}</summary><ul>${r.join("")}</ul></details>`:""}
-  </div>`}async function y(e,a){e.textContent=g();try{const o=await(d??(d=b()));e.innerHTML=`<p class="attribution-note">${i("To, da so podatki javno dostopni, še ne pomeni, da jih smeš prosto objavljati naprej.","Public access does not mean the data can be freely redistributed.")}</p>`+o.map(r=>$(r,a)).join("")}catch{d=void 0,e.textContent=j()}}export{y as renderCredits};
