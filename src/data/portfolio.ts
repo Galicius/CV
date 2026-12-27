@@ -126,7 +126,7 @@ export const aiSkills = [
   "Multi-agent orchestration",
   "MCP servers",
   "Local LLMs (llama.cpp)",
-  "Whisper fine-tuning (LoRA)",
+  "Whisper fine-tuning",
   "PyTorch (ROCm)",
   "Hugging Face Transformers",
   "ComfyUI",
