@@ -121,7 +121,7 @@ export function Desk() {
             value={brief}
             maxLength={BRIEF_MAX}
             rows={5}
-            submitShortcut="mod+enter"
+            submitShortcut="enter"
             onValueChange={(value) => store.setBrief(value)}
           />
         </Field>
