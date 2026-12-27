@@ -725,6 +725,11 @@ html:not([data-theme]) .site-header__inner {
   padding-top: 1.75rem;
 }
 
+.plates + .entries > .entry:first-child {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
 .entry__meta {
   display: flex;
   flex-wrap: wrap;

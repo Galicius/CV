@@ -27,7 +27,7 @@ import {
 
 const OUT = resolve(import.meta.dirname, "../public/cv.pdf");
 const SITE = "galgustin.com";
-const PROJECTS = ["Piranha", "Vozniski", "Alja Fakin", "FERIbot"];
+const PROJECTS = ["Piranha", "Vozniski", "Alja Fakin", "Local AI lab"];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const en = (v) => (typeof v === "string" ? v : v.en);

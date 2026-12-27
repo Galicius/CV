@@ -1,11 +1,11 @@
 import { Separator } from "@ui-sdk/react/separator";
 import { AgentConsole } from "./AgentConsole";
 import { Contact } from "./Contact";
-import { ControlRoom } from "./ControlRoom";
 import { Desk } from "./Desk";
 import { TopBar } from "./TopBar";
 import { WebMcpBridge } from "./WebMcpBridge";
 import { WorkIndex } from "./WorkIndex";
+import { Wrapped } from "./Wrapped";
 import { profile } from "../../data/showcase";
 
 /** A ruled-off section. The rule is only visual; the heading already tells sections apart. */
@@ -69,7 +69,7 @@ export function Portfolio({ particles = false }: { particles?: boolean }) {
         </Section>
 
         <Section id="setup" title="Setup" wide>
-          <ControlRoom />
+          <Wrapped />
         </Section>
 
         <Section id="contact" title="Contact">

@@ -46,12 +46,14 @@ export const translations = {
     "about.langs": "Languages spoken",
 
     "projects.label": "Selected work",
-    "projects.intro": "Live sites built for clients, followed by the study projects that shaped how I build products.",
+    "projects.intro": "My own recent projects, then live sites built for clients and the study projects that shaped how I build products.",
+    "projects.tab.own": "Own projects",
     "projects.tab.client": "Client work",
     "projects.tab.study": "Study projects",
     "projects.visit": "Visit site",
+    "projects.repo": "View on GitHub",
     "projects.figure": "Fig.",
-    "projects.alt": "Home page of the {title} website",
+    "projects.alt": "Screenshot of {title}",
     "projects.stack": "Stack",
     "projects.link": "Link",
 
@@ -126,12 +128,14 @@ export const translations = {
     "about.langs": "Govorjeni jeziki",
 
     "projects.label": "Izbrano delo",
-    "projects.intro": "Objavljene spletne strani za naročnike, nato študijski projekti, ki so oblikovali moj način gradnje produktov.",
+    "projects.intro": "Moji novejši projekti, nato objavljene spletne strani za naročnike in študijski projekti, ki so oblikovali moj način gradnje produktov.",
+    "projects.tab.own": "Lastni projekti",
     "projects.tab.client": "Delo za naročnike",
     "projects.tab.study": "Študijski projekti",
     "projects.visit": "Obišči stran",
+    "projects.repo": "Odpri na GitHubu",
     "projects.figure": "Sl.",
-    "projects.alt": "Naslovnica spletnega mesta {title}",
+    "projects.alt": "Posnetek zaslona: {title}",
     "projects.stack": "Tehnologije",
     "projects.link": "Povezava",
 

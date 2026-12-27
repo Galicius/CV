@@ -70,6 +70,25 @@ export const profile = {
 
 export const works: Work[] = [
   {
+    slug: "celeia",
+    title: "Celeia",
+    kicker: "3D digital twin of Celje",
+    year: "2026",
+    status: "live",
+    mix: { products: 0.9, games: 0.5, agents: 0.3 },
+    summary:
+      "Browser-based 3D map of Celje with 17,957 buildings, terrain, aerial imagery, and utility networks. A clock moves the city through the day, with buses following their published timetables.",
+    points: [
+      "Python pipeline turns public map, elevation, and timetable data into tiles, a search index, and layer files that the viewer streams as the camera moves.",
+      "Layers include heating, electricity, gas, water, sewers, internet, solar panels, EV chargers, and Celebus routes.",
+      "Low-memory mode for phones, and a static aerial map with search when WebGL is unavailable.",
+      "Slovenian and English UI. Traffic is simulated and buses follow schedules, not live GPS.",
+    ],
+    stack: ["Three.js", "TypeScript", "Vite", "Python", "GIS", "Playwright"],
+    link: { href: "https://www.galgustin.com/celeia", label: "galgustin.com/celeia" },
+    preview: { src: "/previews/celeia-top.webp", width: 1600, height: 1000 },
+  },
+  {
     slug: "layover",
     title: "Layover",
     kicker: "Group hide-and-seek on public transport",
@@ -101,6 +120,24 @@ export const works: Work[] = [
       "Includes a local backend mode with demo data so a phone on the same Wi-Fi can test an APK without a cloud account.",
     ],
     stack: ["Expo", "React Native", "Convex", "TypeScript", "Jest", "EAS"],
+  },
+  {
+    slug: "local-ai-lab",
+    title: "Local AI lab",
+    kicker: "Benchmarks and Slovenian speech-to-text on one AMD GPU",
+    year: "2026",
+    status: "shipped",
+    mix: { agents: 1 },
+    summary:
+      "Tested setups for running language, speech, and video models on a single 20 GB Radeon RX 7900 XT. Includes a Whisper fine-tune that cut Slovenian word error rate from 18.77% to 6.23% on speakers it had not heard.",
+    points: [
+      "Fine-tuned Whisper large-v3-turbo on 25,265 clips from the ARTUR corpus in about three hours; it transcribes at 203x real time.",
+      "Excluded test clips that overlapped with training data before scoring; all 33 held-out speakers improved.",
+      "Tuned llama.cpp to run Qwen4-35B-A3B at about 92 tokens per second with a 64K context.",
+      "Publishes the scripts, raw result logs, and known limits, such as numbers being written out as words.",
+    ],
+    stack: ["PyTorch", "ROCm", "Whisper", "llama.cpp", "ComfyUI", "Python"],
+    link: { href: "https://github.com/Galicius/local-ai-lab", label: "GitHub" },
   },
   {
     slug: "spacefarmer",
@@ -154,6 +191,24 @@ export const works: Work[] = [
     stack: ["Next.js", "Python", "Cloud Run", "Convex", "Resend", "Expo"],
     link: { href: "https://vozniski.si", label: "vozniski.si" },
     preview: { src: "/previews/vozniski-top.webp", width: 1600, height: 1000 },
+  },
+  {
+    slug: "hojica",
+    title: "Hojica",
+    kicker: "Desktop controller for a walking pad",
+    year: "2026",
+    status: "shipped",
+    mix: { products: 0.7 },
+    summary:
+      "Unofficial desktop app that controls a Toorx WalkingPad over Bluetooth Low Energy. Sets the speed, pauses and resumes walks, and records steps, distance, and time on the computer.",
+    points: [
+      "Implements the pad's Bluetooth protocol in Python and waits for the pad to confirm its state before starting the belt.",
+      "Statistics pages with 28 metrics and 12 charts on cards you can rearrange; walks stay in a local SQLite database.",
+      "Test builds for Windows, macOS, and Linux, with a demo mode that needs no walking pad.",
+    ],
+    stack: ["Python", "Qt (PySide6)", "Bluetooth LE", "Bleak", "SQLite"],
+    link: { href: "https://github.com/Galicius/WalkPad", label: "GitHub" },
+    preview: { src: "/previews/hojica-top.webp", width: 1600, height: 1000 },
   },
   {
     slug: "oracle",
@@ -243,13 +298,14 @@ export const works: Work[] = [
     status: "building",
     mix: { mobile: 0.6, agents: 0.5 },
     summary:
-      "Porting the Omarchy desktop Linux setup to a Samsung Galaxy Z Fold4. Involves compiling a mainline Linux kernel for its Snapdragon chip, writing a device tree for the hardware, and passing Samsung's bootloader checks.",
+      "Port of mainline Linux 7.3 and the Omarchy desktop to a Samsung Galaxy Z Fold4. Omarchy runs on the inner screen with GPU rendering and touch. Wi-Fi, mobile network, and cameras don't work yet.",
     points: [
-      "Builds the kernel, minimal init program, and Android boot images from source and flashes them over USB.",
-      "Three of five test images passed the bootloader's official-binaries check; display bring-up is still pending.",
-      "Includes on-demand stock Android restoration and a USB internet relay so the device can reach Samsung's servers.",
+      "Boots Arch Linux ARM from the phone's own storage, using a device tree and kernel patches for its Snapdragon 8+ Gen 1.",
+      "Touch, on-screen keyboard, speakers, microphones, Bluetooth, and the fold sensor work.",
+      "Wrote a userspace driver for the inner touchscreen.",
+      "Scripts build and flash the kernel and system image, and can restore the stock Android boot images.",
     ],
-    stack: ["Linux kernel", "Device tree", "Clang", "Heimdall", "Omarchy"],
+    stack: ["Linux kernel", "Device tree", "C", "Arch Linux ARM", "Hyprland", "Omarchy"],
   },
   {
     slug: "t3-failover",
@@ -333,47 +389,3 @@ export function worksFor(lane: Lane | null): Work[] {
     .filter((w) => (w.mix[lane] ?? 0) >= 0.5)
     .sort((a, b) => (b.mix[lane] ?? 0) - (a.mix[lane] ?? 0));
 }
-
-/**
- * Measured on 23 Nov 2026 from T3 Code's state databases on Linux and the
- * Windows backup (threads merged by id), and from T3's usage scan caches on
- * both machines (rows deduplicated). Cost uses T3's own formula with the
- * LiteLLM list prices T3 downloads, at standard speed.
- */
-export const t3 = {
-  since: "May 2026",
-  threads: 1331,
-  spawnedByAgents: 1053,
-  worktrees: 573,
-  months: [
-    { month: "May", threads: 14 },
-    { month: "Jun", threads: 5 },
-    { month: "Jul", threads: 11 },
-    { month: "Aug", threads: 36 },
-    { month: "Sep", threads: 23 },
-    { month: "Oct", threads: 757 },
-    { month: "Nov", threads: 485, partial: true },
-  ],
-  families: "Codex 57%, Claude Code 27% and OpenCode 15%",
-  tokens: {
-    since: "28 July 2026",
-    total: 10.6e9,
-    cachedShare: 0.97,
-    calls: 69489,
-    apiCostUsd: 3177,
-    months: [
-      { month: "Jul", tokens: 9e6, partial: true },
-      { month: "Aug", tokens: 212e6 },
-      { month: "Sep", tokens: 172e6 },
-      { month: "Oct", tokens: 5886e6 },
-      { month: "Nov", tokens: 4318e6, partial: true },
-    ],
-    split: "Codex 61%, Claude 39%",
-  },
-  notes: [
-    "The driving school app's first version ran across five parallel workstreams, including a dedicated security review.",
-    "Each screen in that app was scored and reworked until all screens reached at least 8.5 out of 10.",
-    "SpaceFarmer is authored on Linux and built on Windows, with agents on both sides coordinating via notes on a shared drive.",
-    "When an account hits a usage limit, the failover tool listed above moves the thread to another account and resumes it.",
-  ],
-};
