@@ -140,6 +140,60 @@ function leaf(length: number, angle: number) {
 export const SHAPES: Record<string, () => THREE.BufferGeometry> = {
   idle: () => merge(new THREE.TorusKnotGeometry(0.8, 0.24, 240, 24, 2, 3)),
 
+  celeia() {
+    // City blocks on a ground plate: [x, z, width, depth, height], the low ones with gable roofs.
+    const blocks = [
+      [-1.05, -0.95, 0.55, 0.5, 0.95], [-0.3, -1.0, 0.5, 0.45, 0.5], [0.4, -0.95, 0.45, 0.5, 1.35], [1.1, -0.95, 0.5, 0.5, 0.6],
+      [-1.05, -0.1, 0.5, 0.6, 0.45], [-0.3, -0.1, 0.45, 0.45, 1.1], [0.4, -0.1, 0.5, 0.6, 0.5], [1.1, -0.1, 0.45, 0.5, 0.85],
+      [-1.05, 0.85, 0.55, 0.5, 0.4], [-0.3, 0.85, 0.5, 0.55, 0.45], [0.4, 0.85, 0.5, 0.5, 0.35], [1.1, 0.85, 0.5, 0.5, 0.45],
+    ].flatMap(([x, z, w, d, h]) => {
+      const body = dense(new THREE.BoxGeometry(w, h, d).translate(x, h / 2, z), 1.5);
+      if (h > 0.7) return [body];
+      const gable = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, 0.24)]);
+      return [body, dense(new THREE.ExtrudeGeometry(gable, { depth: d, bevelEnabled: false }).translate(x, h, z - d / 2), 1.8)];
+    });
+    return merge(...blocks, dense(new THREE.PlaneGeometry(3.1, 2.8).rotateX(-PI / 2), 0.25))
+      .rotateY(-0.6)
+      .rotateX(0.55);
+  },
+
+  "local-ai-lab"() {
+    // A graphics card: shroud with two fans, bracket on the left and the slot connector below.
+    const shroud = roundedRect(2.9, 1.25, 0.1);
+    const fans = [-0.68, 0.68].flatMap((x) => {
+      shroud.holes.push(new THREE.Path().absarc(x, 0, 0.52, 0, PI * 2, true));
+      const blades = Array.from({ length: 9 }, (_, i) =>
+        dense(new THREE.BoxGeometry(0.32, 0.07, 0.02).rotateX(0.5).translate(0.3, 0, 0).rotateZ((i * PI * 2) / 9).translate(x, 0, 0.12), 2),
+      );
+      return [
+        dense(new THREE.TorusGeometry(0.52, 0.025, 10, 64).translate(x, 0, 0.2), 3),
+        dense(new THREE.CylinderGeometry(0.13, 0.13, 0.08, 28).rotateX(PI / 2).translate(x, 0, 0.14), 2),
+        ...blades,
+      ];
+    });
+    return merge(
+      ...slab(shroud, 0.4),
+      ...fans,
+      dense(new THREE.BoxGeometry(0.04, 1.55, 0.44).translate(-1.5, -0.08, 0), 1.6),
+      dense(new THREE.BoxGeometry(1.1, 0.14, 0.04).translate(-0.6, -0.7, -0.1), 2.5),
+    )
+      .rotateY(0.45)
+      .rotateX(0.2);
+  },
+
+  hojica() {
+    // A walking pad: a low deck with the belt inset between two rails and a raised motor housing in front.
+    return merge(
+      dense(new THREE.BoxGeometry(2.9, 0.12, 1.15), 0.7),
+      dense(new THREE.PlaneGeometry(2.4, 0.8).rotateX(-PI / 2).translate(-0.2, 0.08, 0), 0.9),
+      ...[0.5, -0.5].map((z) => dense(new THREE.BoxGeometry(2.5, 0.08, 0.13).translate(-0.2, 0.1, z), 2)),
+      dense(new THREE.CapsuleGeometry(0.17, 0.95, 10, 28).rotateX(PI / 2).translate(1.3, 0.13, 0), 2),
+      dense(rod([-1.45, 0, -0.55], [-1.45, 0, 0.55], 0.08, false), 2),
+    )
+      .rotateY(-0.6)
+      .rotateX(0.6);
+  },
+
   layover() {
     const profile = new THREE.Shape();
     profile.moveTo(-2, 0.35);

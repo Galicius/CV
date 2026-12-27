@@ -7,17 +7,18 @@ export type Project = {
   period: { en: string; sl: string };
   featured: boolean;
   tech: string[];
-  /** Optimised top-of-page crop (16:10) of the full-page capture in `original`. */
+  /** Optimised 16:10 image, cropped from the full-page capture in `original` when there is one. */
   preview?: {
     src: string;
     width: number;
     height: number;
-    original: string;
+    original?: string;
   };
-  category: "client" | "study";
+  category: "own" | "client" | "study";
   showOnClientView?: boolean;
   links: {
-    live: string;
+    /** Absent when there is nothing public to open. */
+    live?: string;
     github?: string;
   };
 };
@@ -192,6 +193,86 @@ export const languages = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: 10,
+    title: "Celeia",
+    subtitle: {
+      en: "3D digital twin of Celje",
+      sl: "Digitalni dvojček Celja v 3D"
+    },
+    description: {
+      en: "A 3D map of Celje that runs in the browser, with 17,957 buildings, terrain, aerial imagery and utility networks. A clock moves the city through the day, with buses following their published timetables.",
+      sl: "3D-zemljevid Celja, ki deluje v brskalniku, s 17.957 stavbami, reliefom, letalskimi posnetki in komunalnimi omrežji. Ura premika mesto skozi dan, avtobusi pa vozijo po objavljenih voznih redih."
+    },
+    status: { en: "Live", sl: "Aktivno" },
+    period: { en: "2026", sl: "2026" },
+    featured: false,
+    category: "own",
+    tech: ["Three.js", "TypeScript", "Vite", "Python"],
+    preview: { src: "/previews/celeia-top.webp", width: 1600, height: 1000 },
+    links: {
+      live: "https://www.galgustin.com/celeia",
+    },
+  },
+  {
+    id: 11,
+    title: "Hojica",
+    subtitle: {
+      en: "Desktop controller for a walking pad",
+      sl: "Namizni krmilnik za tekalno stezo"
+    },
+    description: {
+      en: "An unofficial desktop app that controls a Toorx WalkingPad over Bluetooth Low Energy. It sets the speed, pauses and resumes walks, and keeps steps, distance and time on the computer. Test builds are available for Windows, macOS and Linux.",
+      sl: "Neuradna namizna aplikacija, ki prek povezave Bluetooth Low Energy upravlja stezo Toorx WalkingPad. Nastavlja hitrost, začasno ustavi in nadaljuje hojo ter korake, razdaljo in čas hrani na računalniku. Na voljo so testne različice za Windows, macOS in Linux."
+    },
+    status: { en: "Released", sl: "Objavljeno" },
+    period: { en: "2026", sl: "2026" },
+    featured: false,
+    category: "own",
+    tech: ["Python", "Qt (PySide6)", "Bluetooth LE", "SQLite"],
+    preview: { src: "/previews/hojica-top.webp", width: 1600, height: 1000 },
+    links: {
+      live: "https://github.com/Galicius/WalkPad",
+    },
+  },
+  {
+    id: 12,
+    title: "Local AI lab",
+    subtitle: {
+      en: "Benchmarks and Slovenian speech-to-text on one AMD GPU",
+      sl: "Meritve in slovenska prepoznava govora na eni grafični kartici AMD"
+    },
+    description: {
+      en: "I fine-tuned Whisper on a single 20 GB Radeon RX 7900 XT, cutting its Slovenian word error rate from 18.77% to 6.23% on speakers it had not heard. The lab also has tested setups for running language and video models on the same card.",
+      sl: "Z dodatnim učenjem modela Whisper na eni kartici Radeon RX 7900 XT z 20 GB pomnilnika sem delež napačno prepoznanih besed v slovenščini pri govorcih, ki jih model ni poznal, znižal z 18,77 % na 6,23 %. Zbirka vsebuje tudi preizkušene postavitve za poganjanje jezikovnih in video modelov na isti kartici."
+    },
+    status: { en: "Published", sl: "Objavljeno" },
+    period: { en: "2026", sl: "2026" },
+    featured: false,
+    category: "own",
+    tech: ["PyTorch", "ROCm", "Whisper", "llama.cpp", "Python"],
+    links: {
+      live: "https://github.com/Galicius/local-ai-lab",
+    },
+  },
+  {
+    id: 13,
+    title: "Linux on a Fold4",
+    subtitle: {
+      en: "Porting Omarchy Linux to a Galaxy Z Fold4",
+      sl: "Prenos sistema Omarchy Linux na Galaxy Z Fold4"
+    },
+    description: {
+      en: "A port of mainline Linux 7.3 and the Omarchy desktop to a Samsung Galaxy Z Fold4. It runs on the inner screen with GPU rendering, touch, sound and Bluetooth. Wi-Fi, mobile network and cameras don't work yet.",
+      sl: "Prenos jedra Linux 7.3 in namizja Omarchy na Samsung Galaxy Z Fold4. Sistem teče na notranjem zaslonu s strojno pospešeno grafiko, dotikom, zvokom in Bluetoothom. Wi-Fi, mobilno omrežje in kamere še ne delujejo."
+    },
+    status: { en: "In progress", sl: "V razvoju" },
+    period: { en: "2026", sl: "2026" },
+    featured: false,
+    category: "own",
+    tech: ["Linux kernel", "Device tree", "C", "Arch Linux ARM"],
+    links: {},
+  },
   {
     id: 1,
     title: "Alja Fakin",

@@ -14,7 +14,8 @@ function Stack({ project, t }: { project: Project; t: Translate }) {
 
 function Plate({ project, index, lang }: { project: Project; index: number; lang: Language }) {
   const t = getTranslator(lang);
-  const preview = project.preview;
+  const { preview } = project;
+  const { live } = project.links;
   const titleId = `project-${project.id}`;
 
   return (
@@ -35,7 +36,7 @@ function Plate({ project, index, lang }: { project: Project; index: number; lang
             <span>
               {t("projects.figure")} {index + 1}
             </span>
-            <span>{displayUrl(project.links.live)}</span>
+            {live ? <span>{displayUrl(live)}</span> : null}
           </figcaption>
         </figure>
       ) : null}
@@ -50,10 +51,12 @@ function Plate({ project, index, lang }: { project: Project; index: number; lang
         <p className="plate__subtitle">{pick(project.subtitle, lang)}</p>
         <p className="plate__description">{pick(project.description, lang)}</p>
         <Stack project={project} t={t} />
-        <ExternalLink href={project.links.live} t={t} className="text-link plate__link print-url">
-          {t("projects.visit")}
-          <span className="sr-only"> {displayUrl(project.links.live)}</span>
-        </ExternalLink>
+        {live ? (
+          <ExternalLink href={live} t={t} className="text-link plate__link print-url">
+            {t(new URL(live).hostname === "github.com" ? "projects.repo" : "projects.visit")}
+            <span className="sr-only"> {displayUrl(live)}</span>
+          </ExternalLink>
+        ) : null}
       </div>
     </article>
   );
@@ -61,6 +64,7 @@ function Plate({ project, index, lang }: { project: Project; index: number; lang
 
 function IndexEntry({ project, lang }: { project: Project; lang: Language }) {
   const t = getTranslator(lang);
+  const { live } = project.links;
 
   return (
     <li className="entry index-entry">
@@ -75,12 +79,14 @@ function IndexEntry({ project, lang }: { project: Project; lang: Language }) {
         <p className="entry__subtitle">{pick(project.subtitle, lang)}</p>
         <p className="entry__text">{pick(project.description, lang)}</p>
         <Stack project={project} t={t} />
-        <p className="entry__link">
-          <span className="sr-only">{t("projects.link")}: </span>
-          <ExternalLink href={project.links.live} t={t} className="text-link text-link--block text-link--mono">
-            {displayUrl(project.links.live)}
-          </ExternalLink>
-        </p>
+        {live ? (
+          <p className="entry__link">
+            <span className="sr-only">{t("projects.link")}: </span>
+            <ExternalLink href={live} t={t} className="text-link text-link--block text-link--mono">
+              {displayUrl(live)}
+            </ExternalLink>
+          </p>
+        ) : null}
       </div>
     </li>
   );
@@ -88,15 +94,30 @@ function IndexEntry({ project, lang }: { project: Project; lang: Language }) {
 
 export function Work({ lang }: { lang: Language }) {
   const t = getTranslator(lang);
+  const own = projects.filter((project) => project.category === "own");
+  const ownPlates = own.filter((project) => project.preview);
+  const ownEntries = own.filter((project) => !project.preview);
   const client = projects.filter((project) => project.category === "client");
   const study = projects.filter((project) => project.category === "study");
 
   return (
     <Section id="work" number={1} title={t("projects.label")} intro={t("projects.intro")} className="section--work">
-      <h3 className="subhead">{t("projects.tab.client")}</h3>
+      <h3 className="subhead">{t("projects.tab.own")}</h3>
+      <div className="plates">
+        {ownPlates.map((project, index) => (
+          <Plate key={project.id} project={project} index={index} lang={lang} />
+        ))}
+      </div>
+      <ol className="entries" role="list">
+        {ownEntries.map((project) => (
+          <IndexEntry key={project.id} project={project} lang={lang} />
+        ))}
+      </ol>
+
+      <h3 className="subhead subhead--spaced">{t("projects.tab.client")}</h3>
       <div className="plates">
         {client.map((project, index) => (
-          <Plate key={project.id} project={project} index={index} lang={lang} />
+          <Plate key={project.id} project={project} index={ownPlates.length + index} lang={lang} />
         ))}
       </div>
 
